@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel Recommendation Website</title>
+<style>
+body{
+    background-image: url("city.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+}
+
+#nav{
+    display: flex;
+    align-items: center;
+    background-color: black;
+    padding: 10px 20px;
+    position: relative;
+    height: 80px;
+}
+
+#nav img{
+    height: 60px;
+}
+
+#site_title {
+    font-style: italic;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#nav_links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+#nav_links a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.search-box {
+    display: flex;
+    border: 2px solid #00796b;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 490px;
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #00796b;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #004d40;
+}
+
+.search-box button.clear-btn {
+    background-color: #e53935;
+}
+
+.search-box button.clear-btn:hover {
+    background-color: #b71c1c;
+}
+
+.container{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 50px;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.text-box{
+    padding: 10px 10px;       
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 60px;
+    color: white;
+    line-height: 1.1;  
+    width: 33.33%;
+    margin-left: 10%;
+    margin-top: 3%;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+.text-box span{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+#tb2{
+    border: 3px solid red;  
+    padding: 4px 5px;       
+    text-align: left;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: normal;
+    font-size: 16px;
+    color: white;
+    line-height: 1.5;  
+    width: 80%;
+    margin-left: 13%;
+    margin-top: 2%;
+    box-sizing: border-box;
+}
+
+#booknow {
+    margin-left: 10%;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#booknow:hover {
+    background-color: #004d40;
+    transform: scale(1.05);
+}
+
+#dest_search{
+    margin: 4.5px;
+    border-radius: 5px;
+    background-color: darkgreen;
+}
+
+#dest_clear{
+    margin: 4.5px;
+    border-radius: 5px;
+    background-color: darkgreen;
+}
+
+#search_boxx{
+    border-radius: 25px;
+}
+
+/* Container with black background and thick white border */
+#logo_icon_container {
+    background-color: black;
+    border: 4px solid white;
+    display: inline-block;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+#logo_icon {
+    height: 60px;
+    display: block;
+    background-color: white;
+}
+
+/* Smaller, flush-left vertical social icons */
+#social_icons {
+    position: fixed;
+    left: 5px;
+    bottom: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 999;
+}
+
+#social_icons a img {
+    width: 20px;  
+    height: 20px;
+    border-radius: 50%;
+    background-color: white;
+    padding: 2px;
+    box-shadow: 0 0 3px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+#social_icons a img:hover {
+    transform: scale(1.15);
+}
+
+
+/* Styled fieldset / contact form */
+.fieldset {
+    position: fixed;          /* stick to bottom-right */
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;               /* spacing between label+input groups */
+    width: 300px;            /* fixed width */
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.fieldset label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.fieldset input,
+.fieldset textarea {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* Placeholder text color */
+.fieldset input::placeholder,
+.fieldset textarea::placeholder {
+    color: #999;
+}
+
+
+</style>
+</head>
+<body>
+    <nav id="nav">
+        <!-- Logo + Title grouped -->
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div id="logo_icon_container">
+                <img src="plane.jpeg" id="logo_icon" alt="Plane logo">
+            </div>
+            <span id="site_title">TravelBloom</span>
+        </div>
+
+        <!-- Navigation Links centered -->
+        <div id="nav_links">
+            <a href="Home.html" id="home">Home</a>
+            <a href="AboutUs.html" id="aboutus">About Us</a>
+            <a href="ContactUs.html" id="contactus">Contact Us</a>
+        </div>
+    </nav>
+
+    <div class="container" id="contact_us">
+        <div class="text-box" style="margin-top: 290px;">
+            <span style="font-weight: bold;
+                font-family: Arial, Helvetica, sans-serif;">CONTACT US</span>
+            <br>
+            <span style="font-weight: bold;
+                  font-family: Arial, Helvetica, sans-serif;
+                  font-size: small;">Get in touch</span>
+        </div>
+    </div>
+    <!-- Search Box BELOW nav -->
+    <div class="fieldset" style="border: 3px solid red; border-radius: 0;
+                 width: 720px; height: 340px;">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Type your message"></textarea>
+        <button type="submit" onclick="submit_message()" style="height: 37px; background-color: green; color: white;
+                                                               font-weight: bold; cursor: pointer;
+                                                               border-radius: 8px; border-color: green;">Submit</button>
+    </div>
+
+    <div id="social_icons">
+        <a href="https://twitter.com" target="_blank">
+            <img src="twitter.png" alt="Twitter">
+        </a>
+        <a href="https://facebook.com" target="_blank">
+            <img src="facebook.png" alt="Facebook">
+        </a>
+        <a href="https://instagram.com" target="_blank">
+            <img src="camera.png" alt="Camera/Instagram">
+        </a>
+        <a href="https://youtube.com" target="_blank">
+            <img src="youtube.png" alt="YouTube">
+        </a>
+    </div>
+
+</body>
+</html>

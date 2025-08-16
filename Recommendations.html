@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel Recommendation Website</title>
+<style>
+body{
+    background-image: url("city.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+#nav{
+    align-items: center;
+    display: flex;
+    background-color: black;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+#nav img{
+    padding-right: 12px;
+    height: 60px;
+}
+
+#nav_input{
+    background-color: white;
+    border-radius: 10px;
+    font-size: 30px;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    display: flex;
+    border: 2px solid #00796b;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 490px;
+    padding: 10px 0;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #00796b;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #004d40;
+}
+
+.search-box button.clear-btn {
+    background-color: #e53935;
+}
+
+.search-box button.clear-btn:hover {
+    background-color: #b71c1c;
+}
+
+.container{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 50px;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.text-box{
+    border: 3px solid red;  
+    padding: 10px 10px;       
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 60px;
+    color: white;
+    line-height: 1.1;  
+    width: 33.33%;
+    margin-left: 10%;
+    margin-top: 6%;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+.text-box span{
+    display: block;
+    margin-bottom: 2px;
+    padding: 2px;
+}
+
+#tb2{
+    border: 3px solid red;  
+    padding: 4px 5px;       
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: normal;
+    font-size: 16px;
+    color: white;
+    line-height: 1.5;  
+    width: 21%;
+    margin-left: 10%;
+    margin-top: 2%;
+    box-sizing: border-box;
+}
+
+#booknow {
+    margin-left: 10%;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#booknow:hover {
+    background-color: #004d40;
+    transform: scale(1.05);
+}
+
+#dest_search{
+    margin: 4.5px;
+    border-radius: 5px;
+    background-color: darkgreen;
+}
+
+#dest_clear{
+    margin: 4.5px;
+    border-radius: 5px;
+    background-color: darkgreen;
+}
+
+#search_boxx{
+    background-color: white;
+    border-radius: 25px;
+}
+
+/* Container with black background and thick white border */
+#logo_icon_container {
+    background-color: black;
+    border: 4px solid white;
+    display: inline-block;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+#logo_icon {
+    height: 60px;
+    display: block;
+    background-color: white;
+}
+
+#home, #aboutus, #contactus {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    padding-right: 0;
+}
+
+/* TravelBloom text positioning */
+#brand_name {
+    font-style: italic;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 10px; /* small gap from logo */
+    margin-right: 0;   /* remove large gap before nav links */
+}
+
+/* Vertical social icon bar */
+#social_icons {
+    position: fixed;
+    left: 0;
+    bottom: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    z-index: 999;
+    padding-left: 5px;
+}
+
+#social_icons a img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: white;
+    padding: 3px;
+    box-shadow: 0 0 3px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+#social_icons a img:hover {
+    transform: scale(1.15);
+}
+</style>
+
+<script>
+// Mapping of city names as shown in Recommendations.html
+const cityMap = {
+  "angkor-wat-cambodia": "Angkor Wat, Cambodia",
+  "bora-bora-french-polynesia": "Bora Bora, French Polynesia",
+  "copacabana-beach-brazil": "Copacabana Beach, Brazil",
+  "kyoto-japan": "Kyoto, Japan",
+  "melbourne-australia": "Melbourne, Australia",
+  "rio-de-janeiro-brazil": "Rio De Janeiro, Brazil",
+  "sao-paulo-brazil": "Sao Paulo, Brazil",
+  "sydney-australia": "Sydney, Australia",
+  "taj-mahal-india": "Taj Mahal, India",
+  "tokyo-japan": "Tokyo, Japan"
+};
+
+
+function normalize(str) {
+    return str.toLowerCase().replace(/[^\w\s]/g, "").trim();
+}
+
+function search() {
+    const input = document.getElementById("searchInput").value.trim().toLowerCase();
+    if (!input) return;
+
+    // Save the city to localStorage
+    localStorage.setItem("searchedCity", input);
+
+    // Redirect if not on Recommendations.html
+    if (!window.location.href.includes("Recommendations.html")) {
+        window.location.href = "Recommendations.html";
+        return;
+    }
+
+    waitForImages(() => {
+        // Try to find container by cityMap key
+        const cityId = Object.keys(cityMap).find(key => key === input);
+        let foundContainer = null;
+
+        if (cityId) {
+            foundContainer = document.getElementById(cityId);
+        } else {
+            // If no exact key match, search keyword in <p> tags
+            const cityContainers = Array.from(document.querySelectorAll("#city_list .container"));
+            for (const c of cityContainers) {
+                const desc = c.querySelector("p")?.textContent.toLowerCase() || "";
+                if (desc.includes(input)) {
+                    foundContainer = c;
+                    break;
+                }
+            }
+        }
+
+        // Scroll to the found container
+        if (foundContainer) {
+            foundContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        localStorage.removeItem("searchedCity");
+    });
+}
+
+
+function clearSearch() {
+    document.getElementById("searchInput").value = "";
+}
+
+// Wait for all images in #city_list to load
+function waitForImages(callback) {
+    const images = document.querySelectorAll("#city_list img");
+    let loaded = 0;
+    const total = images.length;
+
+    if (total === 0) {
+        callback();
+        return;
+    }
+
+    images.forEach(img => {
+        if (img.complete) {
+            loaded++;
+        } else {
+            img.addEventListener("load", () => {
+                loaded++;
+                if (loaded === total) callback();
+            });
+            img.addEventListener("error", () => {
+                loaded++;
+                if (loaded === total) callback();
+            });
+        }
+    });
+
+    if (loaded === total) callback();
+}
+
+// On page load, automatically search if localStorage has city
+window.addEventListener("DOMContentLoaded", () => {
+    const searchedCity = localStorage.getItem("searchedCity");
+    if (!searchedCity) return;
+    document.getElementById("searchInput").value = searchedCity;
+    search();
+});
+</script>
+
+
+</head>
+<body>
+    <nav id="nav">
+        <div style="display: flex; align-items: center;">
+            <div id="logo_icon_container">
+                <img src="plane.jpeg" id="logo_icon" alt="Plane logo">
+            </div>
+            <span id="brand_name">TravelBloom</span>
+        </div>
+
+        <!-- Nav links wrapper -->
+        <div id="nav_links" style="display: flex; gap: 30px; align-items: center;">
+            <a href="Home.html" id="home">Home</a>
+            <a href="AboutUs.html" id="aboutus">About Us</a>
+            <a href="ContactUs.html" id="contactus">Contact Us</a>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box" id="search_boxx" style="padding-top: 10px; padding-bottom: 10px;">
+                <input type="text" placeholder="Enter a destination or keyword" id="searchInput" style="font-size: 16px;">
+                <button onclick="search()" id="dest_search">Search</button>
+                <button class="clear-btn" onclick="clearSearch()" id="dest_clear">Clear</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="text-box">
+            <span>EXPLORE</span>
+            <span>DREAM</span>
+            <span>DESTINATION</span>
+        </div>
+        <div class="text-box" id="tb2">
+            <p>It encourages exploration of unfamiliar territories,
+                embracing diverse cultures and
+                landscapes, while pursuing the desired destination
+                that captivates the heart and ignites a sense of 
+                wonder.
+            </p>
+        </div>
+        <input type="button" id="booknow" value="BOOK NOW">
+    </div>
+
+    <div class="vertical-group" id="city_list"
+        style="position: absolute; top: 100px;  right: 20px; width: 450px;
+               display: flex; max-width: 90vw;
+               flex-direction: column; gap: 20px; overflow-y: auto;">
+
+
+        <div class="container" id = "angkor-wat-cambodia",style="width: 400px; background-color: white;">
+            <img src="Angkor.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Angkor Wat, Cambodia</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A UNESCO World Heritage site and the largest religious monument in the world.
+            </p>
+        </div>
+
+        <div class="container" id="bora-bora-french-polynesia" style="width: 400px; background-color: white;">
+            <img src="Borabora.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Bora Bora, French Polynesia</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">An island known for its stunning turquoise waters and luxurious overwater bungalows.
+            </p>
+        </div>
+
+        <div class="container" id="copacabana-beach-brazil" style="width: 400px; background-color: white;">
+            <img src="copacabana.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Copacabana Beach, Brazil</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A famous beach in Rio de Janeiro, Brazil, with a vibrant atmosphere and scenic views.
+            </p>
+        </div>
+
+        <div class="container" id="kyoto-japan" style="width: 400px; background-color: white;">
+            <img src="kyoto.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Kyoto, Japan</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">Known for its historic temples, gardens, and traditional tea houses.
+            </p>
+        </div>      
+        
+
+        <div class="container" id="melbourne-australia" style="width: 400px; background-color: white;">
+            <img src="melbourne.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Melbourne, Australia</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A cultural hub famous for its art, food, and diverse neighborhoods.
+            </p>
+        </div>
+    
+        <div class="container" id="rio-de-janeiro-brazil" style="width: 400px; background-color: white;">
+            <img src="rio_de_janeiro.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Rio De Janeiro</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A lively city known for its stunning beaches, vibrant carnival 
+                celebrations, and iconic landmarks.
+            </p>
+        </div>
+
+        <div class="container" id="sao-paulo-brazil" style="width: 400px; background-color: white;">
+            <img src="SaoPaulo.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Sao Paulo, Brazil</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">The financial hub with diverse culture, arts, and a vibrant nightlife. 
+            </p>
+        </div>
+
+        <div class="container" id="sydney-australia" style="width: 400px; background-color: white;">
+            <img src="Sydney.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Sydney, Australia</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A vibrant city known for its iconic landmarks like the Sydney 
+                Opera House and Sydney Harbour Bridge.
+            </p>
+        </div>
+
+        <div class="container" id="taj-mahal-india" style="width: 400px; background-color: white;">
+            <img src="TajMahal.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Taj Mahal, India</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">An iconic symbol of love and a masterpiece of Mughal architecture.
+            </p>
+        </div>
+
+        <div class="container" id="tokyo-japan" style="width: 400px; background-color: white;">
+            <img src="Tokyo.jpg" style="width: 400px;">
+            <span style="color: black; font-size: 25px; display: block; 
+                margin-top: 4px; padding-left: 10px;">Tokyo, Japan</span>
+            <p style="font-size: small; color: black; display: block;
+                padding-left: 10px; margin-top: 4px;">A bustling metropolis blending tradition and modernity, famous for 
+                its cherry blossoms and rich culture.
+            </p>
+        </div>
+    </div>
+
+    <div id="social_icons">
+        <a href="https://twitter.com" target="_blank">
+            <img src="twitter.png" alt="Twitter">
+        </a>
+        <a href="https://facebook.com" target="_blank">
+            <img src="facebook.png" alt="Facebook">
+        </a>
+        <a href="https://instagram.com" target="_blank">
+            <img src="camera.png" alt="Camera/Instagram">
+        </a>
+        <a href="https://youtube.com" target="_blank">
+            <img src="youtube.png" alt="YouTube">
+        </a>
+    </div>
+</body>
+</html>
